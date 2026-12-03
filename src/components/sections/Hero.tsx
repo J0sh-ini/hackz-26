@@ -1,11 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { useNavigate } from "react-router-dom";
 import { MatrixCanvas } from "../ambient/MatrixCanvas";
 import { BlinkingCursor } from "../ambient/BlinkingCursor";
 import { Button } from "../ui/Button";
 import { GlitchText } from "../ui/GlitchText";
-import { EVENT_LINKS } from "../../data/contact";
 import ScrambleText from "../ui/ScrambleText";
 import TextType from "../ui/TextType";
 import { GlitchSvg } from "../ui/GlitchSvg";
@@ -14,7 +12,6 @@ const LOGOS = { src: "/isea.png", alt: "ISEA Logo" };
 const temenosLogo = { src: "/temenos.png", alt: "Temenos Logo" };
 
 export const Hero: React.FC = () => {
-  const navigate = useNavigate();
   const [isGlitching, setIsGlitching] = useState<boolean>(true);
  
   useEffect(() => {
@@ -459,20 +456,22 @@ export const Hero: React.FC = () => {
         >
           <Button
             variant="primary"
-            href={EVENT_LINKS.registration}
+            // href={EVENT_LINKS.registration}
             isExternal
             className="w-auto max-md:w-3/4"
+            disabled={true}
+            title="Registrations closed"
           >
-            [ REGISTER NOW ]
+            [ REGISTRATIONS CLOSED ]
           </Button>
 
-          <Button
+          {/* <Button
             variant="primary"
             onClick={() => navigate('/ambassador')}
             className="w-auto max-md:w-3/4"
           >
             [ REGISTER AS AMBASSADOR ]
-          </Button>
+          </Button> */}
         </motion.div>
       </div>
     </section>

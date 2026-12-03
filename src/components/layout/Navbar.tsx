@@ -126,13 +126,15 @@ export const Navbar: React.FC = () => {
 
                   <Button
                     variant="outline"
-                    href={EVENT_LINKS.registration}
+                    // href={EVENT_LINKS.registration}
                     isExternal
                     style={{
                       padding: '8px 16px',
                       minHeight: '38px',
                       fontSize: '12px',
                     }}
+                    title="Registeration Closed"
+                    disabled={true}
                   >
                     [ REGISTER ]
                   </Button>
@@ -245,10 +247,12 @@ export const Navbar: React.FC = () => {
               <div style={{ marginTop: '24px' }}>
                 <Button
                   variant="primary"
-                  href={EVENT_LINKS.registration}
+                  // href={EVENT_LINKS.registration}
                   isExternal
                   fullWidth
-                  onClick={closeMobileMenu}
+                  // onClick={closeMobileMenu}
+                  disabled={true}
+                  title="Registeration Closed"
                 >
                   [ REGISTER NOW ]
                 </Button>

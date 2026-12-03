@@ -13,6 +13,7 @@ interface ButtonProps {
   style?: React.CSSProperties;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  title?: string;
 }
 
 export const Button: React.FC<ButtonProps> = ({
@@ -26,6 +27,7 @@ export const Button: React.FC<ButtonProps> = ({
   style,
   type = 'button',
   disabled = false,
+  title=''
 }) => {
   const isVolt = variant === 'volt' || variant === 'amber';
 
@@ -143,6 +145,7 @@ export const Button: React.FC<ButtonProps> = ({
       }}
       className={`cyber-btn ${className}`}
       whileTap={disabled ? undefined : { scale: 0.96 }}
+      title={title}
     >
       {content}
     </motion.button>
