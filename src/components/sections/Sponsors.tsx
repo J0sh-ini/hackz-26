@@ -174,7 +174,7 @@ const SponsorCard: React.FC<{ sponsor: Sponsor; isDesktop?: boolean }> = ({ spon
                   }}
                 />
               </div>
-            ) : sponsor.id === 'aaceg' ? (
+            ) : sponsor.id === 'cgf' ? (
               <div
                 style={{
                   display: 'flex',
@@ -184,27 +184,16 @@ const SponsorCard: React.FC<{ sponsor: Sponsor; isDesktop?: boolean }> = ({ spon
                 }}
               >
                 <img
-                  src="/aaceg.png"
-                  alt="AACEG"
+                  src="/cgf3.png"
+                  alt="CGF"
                   style={{
-                    height: isDesktop ? '50px' : '38px',
+                    height: isDesktop ? '80px' : '48px',
                     width: 'auto',
                     objectFit: 'contain',
                     display: 'block',
                   }}
                 />
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontWeight: 800,
-                    fontSize: isDesktop ? '28px' : '20px',
-                    color: '#ffffff',
-                    letterSpacing: '0.14em',
-                    lineHeight: 1,
-                  }}
-                >
-                  AACEG
-                </span>
+                
               </div>
             ) : (
               <img
@@ -270,8 +259,9 @@ const SponsorCard: React.FC<{ sponsor: Sponsor; isDesktop?: boolean }> = ({ spon
             DOMAIN: {sponsor.id.toUpperCase().replace('-', '_')}
           </span>
 
+            
           <RollingText
-            text={sponsor.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') + ' →'}
+            text={sponsor.id==="cgf" ? "" : sponsor.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '') + ' →'}
             baseColor={tierConfig.badgeTextColor}
             hoverColor="#ffffff"
             stagger={0.015}
