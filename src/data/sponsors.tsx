@@ -40,13 +40,13 @@ export const SPONSORS: Sponsor[] = [
     logoBgColor: '#0f62fe'
   },
   {
-    id: 'aaceg',
-    name: 'AACEG',
+    id: 'cgf',
+    name: 'CGF',
     tier: 'support',
-    logoSrc: '/aaceg.png',
-    description: 'Alumni Association of the College of Engineering, Guindy — uniting global alumni, nurturing engineering leadership, and empowering student innovation.',
-    website: 'https://www.aaceg.org/',
-    tagline: 'ALUMNI ASSOCIATION OF THE COLLEGE OF ENGINEERING',
+    logoSrc: '/cgf3.png',
+    description: 'CGF connects CEG students with alumni in small mentoring circles for personalized guidance on placements, internships, and higher studies.',
+    website: 'https://www.instagram.com/cgf_ceg/',
+    tagline: 'CAREER GUIDANCE FORUM',
     accentColor: '#940000',
     badgeColor: 'rgba(148, 0, 0, 0.03)',
     logoBgColor: '#c8102e'
