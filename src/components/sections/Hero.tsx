@@ -401,7 +401,6 @@ export const Hero: React.FC = () => {
                     exit={{ opacity: 0, scale: 1.15, filter: "brightness(2) blur(2px)" }}
                     transition={{ duration: 0.35, ease: "easeInOut" }}
                     className="h-full w-auto object-contain filter drop-shadow-[0_0_15px_rgba(13,122,52,0.8)]"
-                    style={{ borderRadius: '50%', }}
                   />
                 </AnimatePresence>
               </div>
