@@ -31,7 +31,7 @@ export const Collaborator: React.FC = () => {
             </div>
 
             <h2 className="text-[clamp(22px,3.8vw,38px)] font-pixel uppercase mb-6 leading-tight text-center" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-pixel)' }}>
-              <ScrambleText text="ISEA" as="span" className="text-[clamp(22px,3.8vw,38px)] font-pixel uppercase tracking-normal" style={{ fontFamily: 'var(--font-pixel)' }} from="random" easing="linear"/>
+              <ScrambleText text="ISEA Project Phase - III" as="span" className="text-[clamp(22px,3.8vw,38px)] font-pixel uppercase tracking-normal" style={{ fontFamily: 'var(--font-pixel)' }} from="random" easing="linear"/>
             </h2>
 
             {/* Body Text with Vertical Border Accent */}
