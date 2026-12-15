@@ -22,6 +22,7 @@ interface RoleCardProps {
   description: string;
   btnText: string;
   btnHref?: string;
+  isDisabled?: boolean;
   onClick?: () => void;
   slideX: number;
   isExternal?: boolean;
@@ -37,6 +38,7 @@ const RoleCard: React.FC<RoleCardProps> = ({
   onClick,
   slideX,
   isExternal = true,
+  isDisabled = false,
 }) => {
   const [isHovered, setIsHovered] = useState<boolean>(false);
   return (
@@ -130,6 +132,7 @@ const RoleCard: React.FC<RoleCardProps> = ({
           onClick={onClick}
           isExternal={isExternal}
           className="w-full sm:w-auto "
+          disabled={isDisabled}
         >
           {btnText}
         </Button>
@@ -216,10 +219,11 @@ export const GetInvolved: React.FC = () => {
               watermark="AMBASSADOR"
               title="Become an Ambassador"
               description="Represent HackZ'26 at your institution. Lead campus outreach, rally engineering squads, and unlock exclusive symposium privileges."
-              btnText="APPLY AS AMBASSADOR →"
-              onClick={() => navigate('/ambassador')}
+              btnText="APPLICATION CLOSED"
+              // onClick={() => navigate('/ambassador')}
               isExternal={false}
               slideX={60}
+              isDisabled={true}
             />
           </div>
         {/* </div> */}

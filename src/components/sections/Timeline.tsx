@@ -8,12 +8,33 @@ gsap.registerPlugin(ScrollTrigger);
 export const Timeline: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const trackContainerRef = useRef<HTMLDivElement | null>(null);
+  const lineBaseRef = useRef<HTMLDivElement | null>(null);
   const lineFillRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!trackContainerRef.current || !lineFillRef.current) return;
 
     const ctx = gsap.context(() => {
+      const items = trackContainerRef.current?.querySelectorAll<HTMLElement>('.timeline-item-wrapper');
+      const secondItem = items?.[1];
+
+      const positionTracerAtSecondEvent = () => {
+        const container = trackContainerRef.current;
+        if (!container || !secondItem || !lineBaseRef.current || !lineFillRef.current) return;
+
+        const containerRect = container.getBoundingClientRect();
+        const secondItemRect = secondItem.getBoundingClientRect();
+        const startOffset = secondItemRect.top + secondItemRect.height / 2 - containerRect.top;
+
+        gsap.set(lineBaseRef.current, { height: startOffset });
+        gsap.set(lineFillRef.current, {
+          top: startOffset,
+          height: containerRect.height - startOffset,
+        });
+      };
+
+      positionTracerAtSecondEvent();
+
       // Scrub the vertical connecting line from scaleY: 0 to 1 through the track
       gsap.fromTo(
         lineFillRef.current,
@@ -22,17 +43,20 @@ export const Timeline: React.FC = () => {
           scaleY: 1,
           ease: 'none',
           scrollTrigger: {
-            trigger: trackContainerRef.current,
-            start: 'top 65%',
+            trigger: secondItem ?? trackContainerRef.current,
+            endTrigger: trackContainerRef.current,
+            start: secondItem ? 'center 65%' : 'top 65%',
             end: 'bottom 65%',
             scrub: 0.3,
+            onRefreshInit: positionTracerAtSecondEvent,
           },
         }
       );
 
       // Animate each event node as scroll reaches it
-      const items = trackContainerRef.current?.querySelectorAll('.timeline-item-wrapper');
-      items?.forEach((item) => {
+      items?.forEach((item, index) => {
+        if (index < 2) return;
+
         gsap.fromTo(
           item,
           { opacity: 0, y: 30, scale: 0.96 },
@@ -117,7 +141,20 @@ export const Timeline: React.FC = () => {
               }}
             />
 
-            {/* Active Drawing Green Line — scrubs scaleY: 0 -> 1 all the way to the end */}
+            {/* Permanent green line from the track start through the second event */}
+            <div
+              ref={lineBaseRef}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: '1px',
+                width: '2px',
+                backgroundColor: 'var(--accent-green)',
+                boxShadow: '0 0 8px rgba(0, 255, 65, 0.6)',
+              }}
+            />
+
+            {/* Animated tracer continues from the second event to the end */}
             <div
               ref={lineFillRef}
               style={{
