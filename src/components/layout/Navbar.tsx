@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { EVENT_LINKS } from '../../data/contact';
 import { Button } from '../ui/Button';
 import { RollingText } from '../ui/RollingText';
 import {Link} from 'react-router-dom';
